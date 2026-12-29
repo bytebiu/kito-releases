@@ -1,12 +1,27 @@
 # Kito
 
-从 Mac 菜单栏打开快捷面板，搜索工具或按映射键直达。截图、录屏、剪贴板、翻译、编辑器和脚本都能独立使用。
+从 Mac 菜单栏或 Windows 系统托盘打开快捷面板，搜索工具或按映射键直达。截图、录屏、剪贴板、翻译、编辑器和脚本都能独立使用。
 
-**[下载 Kito 0.1.6](https://github.com/bytebiu/kito-releases/releases/tag/v0.1.6)** · macOS 15 或更高版本 · 仅限 Apple 芯片
+| 下载 Kito 0.1.6 | 系统要求 | 下载与校验 |
+| --- | --- | --- |
+| macOS 正式版 | macOS 15 或更高版本，Apple 芯片 | [DMG 和校验文件](https://github.com/bytebiu/kito-releases/releases/tag/v0.1.6) |
+| Windows 预览版 | Windows 10 或更高版本，x64 | [EXE 安装版](https://github.com/bytebiu/kito-releases/releases/download/v0.1.6-windows.1/Kito-v0.1.6_windows_x64_setup.exe) · [ZIP 绿色版](https://github.com/bytebiu/kito-releases/releases/download/v0.1.6-windows.1/Kito-v0.1.6_windows_x64_portable.zip) · [SHA-256](https://github.com/bytebiu/kito-releases/releases/download/v0.1.6-windows.1/SHA256SUMS.txt) |
 
-> 此版本使用 Apple Development 证书签名，签名中的证书持有人信息可见。启用了强化运行时，未经 Apple 公证。本机 Gatekeeper 安全评估拒绝了此包，下载后可能无法打开。如果系统无法验证应用，请停止安装。此版本不提供 Intel Mac 或 Windows 安装包。
+## Windows 预览版
+
+> **Windows 预览版未做代码签名，尚未在 Windows 实机上验证安装、运行、升级、回退和卸载。** Microsoft Defender SmartScreen 可能拦截。若系统阻止运行或校验不符，请停止安装。
+
+适用于 Windows 10 或更高版本的 x64 电脑，需要 [Microsoft Edge WebView2 运行时](https://developer.microsoft.com/zh-cn/microsoft-edge/webview2/)。打开[预览版发布页](https://github.com/bytebiu/kito-releases/releases/tag/v0.1.6-windows.1)查看校验方法和完整说明。请按需选择一种包，GitHub 自动生成的 Source code 压缩包只含下载说明。
+
+- **安装版**　运行文件名以 `_setup.exe` 结尾的安装程序，按中文向导安装，之后从开始菜单打开 Kito。可在 Windows 设置的「应用」中卸载。
+- **绿色版**　完整解压到独立文件夹，再运行 `Kito.exe`。保留同目录的 `WebView2Loader.dll` 和 `ThirdPartyNotices.txt`。
+- **使用与移除**　启动后在系统托盘找到 Kito。两个版本共用当前用户的设置、历史和草稿，默认数据目录为 `%LOCALAPPDATA%\app.kito.desktop`。绿色版免安装，复制程序目录不会带走这些数据。切换、手动更新或移除前，先保存文稿，从托盘退出 Kito 并备份数据。卸载或移除程序文件后，本机用户数据会保留。
 
 ## 安装
+
+**macOS · Apple 芯片**
+
+> 此版本使用 Apple Development 证书签名，签名中的证书持有人信息可见。启用了强化运行时，未经 Apple 公证。本机 Gatekeeper 安全评估拒绝了此包，下载后可能无法打开。如果系统无法验证应用，请停止安装。此版本不提供 Intel Mac 安装包。
 
 **从 0.1.2 至 0.1.5 升级**　保存文稿后，在菜单栏打开「版本与更新」，选择「下载并重启更新」。旧版若提示检查过于频繁，请直接从上方发布页下载安装包。0.1.1 及更早版本需手动安装。
 
@@ -15,7 +30,7 @@
 3. 升级前先保存文稿并退出 Kito，备份旧版应用。打开磁盘映像，把 Kito 拖入「应用程序」，升级时确认替换。推出磁盘映像，再从「应用程序」启动 Kito。
 4. 启动后主面板默认收起。点击菜单栏的 **K** 呼出面板。默认不占用唤起快捷键，升级时保留手动保存的按键。
 
-## 快速上手
+## Mac 快速上手
 
 - 新安装默认按 **A** 截图、**S** 录屏、**T** 翻译、**X** 打开剪贴板。升级保留原有映射。要使用这组按键，可在「设置 → 快捷键 → 面板映射」点「恢复默认」。唤起手势和全局快捷键会保留。
 - 在「设置 → 快捷键 → 唤起方式」的任一行点「录入按键」。可单独使用右 Option，也可同时按下多个修饰键或常规快捷键。选择「直达」后，按住唤起键再按 T 就能按默认映射打开翻译。修饰键唤起和鼠标手势需要输入监听，修饰键直达还需要辅助功能权限。
@@ -32,11 +47,11 @@
 
 - 剪贴板默认在本机明文保存新记录。在「设置 → 剪贴板」调整收集和保留范围。处理敏感内容前建议暂停收集。
 - 编辑器可恢复标签和未保存的草稿。只有主动保存时才会改写原文件。
-- 截图和录屏按需申请屏幕录制权限。麦克风、摄像头、辅助功能和输入监听依使用的功能单独授权，可在「系统设置 → 隐私与安全性」撤销。
+- Mac 截图和录屏按需申请屏幕录制权限。麦克风、摄像头、辅助功能和输入监听依使用的功能单独授权，可在「系统设置 → 隐私与安全性」撤销。Windows 使用系统选择器确认共享来源。
 - 使用在线翻译前需要确认。所选服务会收到原文和语种，Google 网页翻译会把原文放进请求网址。并行对照会发送给全部所选服务，失败接力按顺序尝试。Markdown 预览默认加载文中引用的公网图片，可在编辑器设置里关闭。
 - Kito 与 Kito Dev、OnceDone 的数据和权限分别管理。导入的脚本默认暂停，运行前请核对内容、工作目录和参数。只运行来源可信的脚本。
 
-## 更新与移除
+## Mac 更新与移除
 
 点菜单栏「版本与更新」可复用 15 分钟内的检查结果。「重新检查」会访问 [GitHub Pages 清单](https://bytebiu.github.io/kito-releases/latest.json)。清单不可用且缓存失效时，Kito 才尝试 GitHub API。仅在主动检查或下载时访问相关服务，不发送文稿、设置或账号信息。可随时取消检查和下载。
 
