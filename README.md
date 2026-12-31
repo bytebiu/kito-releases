@@ -2,20 +2,27 @@
 
 从 Mac 菜单栏或 Windows 系统托盘打开快捷面板，搜索工具或按映射键直达。截图、录屏、剪贴板、翻译、编辑器和脚本都能独立使用。
 
-| 下载 Kito 0.1.6 | 系统要求 | 下载与校验 |
+| 下载 Kito 0.1.7 | 系统要求 | 下载与校验 |
 | --- | --- | --- |
-| macOS 正式版 | macOS 15 或更高版本，Apple 芯片 | [DMG 和校验文件](https://github.com/bytebiu/kito-releases/releases/tag/v0.1.6) |
-| Windows 预览版 | Windows 10 或更高版本，x64 | [EXE 安装版](https://github.com/bytebiu/kito-releases/releases/download/v0.1.6-windows.1/Kito-v0.1.6_windows_x64_setup.exe) · [ZIP 绿色版](https://github.com/bytebiu/kito-releases/releases/download/v0.1.6-windows.1/Kito-v0.1.6_windows_x64_portable.zip) · [SHA-256](https://github.com/bytebiu/kito-releases/releases/download/v0.1.6-windows.1/SHA256SUMS.txt) |
+| macOS 正式版 | macOS 15 或更高版本，Apple 芯片 | [DMG 和校验文件](https://github.com/bytebiu/kito-releases/releases/tag/v0.1.7) |
+| Windows 预览版 | Windows 10 或更高版本，x64 | [EXE 安装版](https://github.com/bytebiu/kito-releases/releases/download/v0.1.7-windows.1/Kito-v0.1.7_windows_x64_setup.exe) · [ZIP 绿色版](https://github.com/bytebiu/kito-releases/releases/download/v0.1.7-windows.1/Kito-v0.1.7_windows_x64_portable.zip) · [SHA-256](https://github.com/bytebiu/kito-releases/releases/download/v0.1.7-windows.1/SHA256SUMS.txt) |
+
+## 在 AI 客户端使用 Kito
+
+1. 在「设置 → MCP 服务」选择开放的工具。总开关默认开启，客户端按需启动本机 stdio 进程。Kito 不监听网络端口，也不会自动改写其他应用的配置。
+2. 只用 JSON 排版、文本整理和文本对比时，点「复制配置」，将 Kito 加入支持本机 MCP 的客户端。若需要脚本，先点「开启脚本接入」，再点「复制配对配置」。**配对配置含临时密钥**，只交给可信的本机客户端，勿粘贴到对话或提交到版本库。其他剪贴板工具可能保留密钥。
+3. 重新连接并刷新工具列表。脚本窗口会显示「MCP 待审阅」。可请求创建、预览、编辑、运行和管理定时任务。脚本以当前用户权限运行，可读写文件和访问网络。运行或启用定时任务要另行确认。摘要可能经客户端发送给远程模型，Kito 不会回传本机脚本正文、变量值或运行输出。
+4. 关闭单项会阻止新调用，关闭总开关会保留各项选择并撤销配对。配对最长一小时。关脚本窗口或断开已发起脚本操作的客户端后须重新配对。撤销不会终止已启动的脚本或暂停已批准的计划，请在脚本窗口分别处理。
 
 ## Windows 预览版
 
 > **Windows 预览版未做代码签名，尚未在 Windows 实机上验证安装、运行、升级、回退和卸载。** Microsoft Defender SmartScreen 可能拦截。若系统阻止运行或校验不符，请停止安装。
 
-适用于 Windows 10 或更高版本的 x64 电脑，需要 [Microsoft Edge WebView2 运行时](https://developer.microsoft.com/zh-cn/microsoft-edge/webview2/)。打开[预览版发布页](https://github.com/bytebiu/kito-releases/releases/tag/v0.1.6-windows.1)查看校验方法和完整说明。请按需选择一种包，GitHub 自动生成的 Source code 压缩包只含下载说明。
+适用于 Windows 10 或更高版本的 x64 电脑，需要 [Microsoft Edge WebView2 运行时](https://developer.microsoft.com/zh-cn/microsoft-edge/webview2/)。打开[预览版发布页](https://github.com/bytebiu/kito-releases/releases/tag/v0.1.7-windows.1)查看校验方法和完整说明。请按需选择一种包，GitHub 自动生成的 Source code 压缩包只含下载说明。
 
 - **安装版**　运行文件名以 `_setup.exe` 结尾的安装程序，按中文向导安装，之后从开始菜单打开 Kito。可在 Windows 设置的「应用」中卸载。
-- **绿色版**　完整解压到独立文件夹，再运行 `Kito.exe`。保留同目录的 `WebView2Loader.dll` 和 `ThirdPartyNotices.txt`。
-- **使用与移除**　启动后在系统托盘找到 Kito。两个版本共用当前用户的设置、历史和草稿，默认数据目录为 `%LOCALAPPDATA%\app.kito.desktop`。绿色版免安装，复制程序目录不会带走这些数据。切换、手动更新或移除前，先保存文稿，从托盘退出 Kito 并备份数据。卸载或移除程序文件后，本机用户数据会保留。
+- **绿色版**　完整解压到独立文件夹，再运行 `Kito.exe`。保留同目录的 `kito-mcp.exe`、`WebView2Loader.dll` 和 `ThirdPartyNotices.txt`。
+- **使用与移除**　启动后在系统托盘找到 Kito。两个版本共用当前用户的设置、历史和草稿，默认数据目录为 `%LOCALAPPDATA%\app.kito.desktop`。绿色版免安装，复制程序目录不会带走这些数据。切换、手动更新或移除前，先保存文稿，在客户端停止 Kito MCP 服务，从托盘退出 Kito 并备份数据。卸载或移除程序文件后，本机用户数据会保留。
 
 ## 安装
 
@@ -23,11 +30,11 @@
 
 > 此版本使用 Apple Development 证书签名，签名中的证书持有人信息可见。启用了强化运行时，未经 Apple 公证。本机 Gatekeeper 安全评估拒绝了此包，下载后可能无法打开。如果系统无法验证应用，请停止安装。此版本不提供 Intel Mac 安装包。
 
-**从 0.1.2 至 0.1.5 升级**　保存文稿后，在菜单栏打开「版本与更新」，选择「下载并重启更新」。旧版若提示检查过于频繁，请直接从上方发布页下载安装包。0.1.1 及更早版本需手动安装。
+**从 0.1.2 至 0.1.6 升级**　保存文稿后，在菜单栏打开「版本与更新」，选择「下载并重启更新」。旧版若提示检查过于频繁，请直接从上方发布页下载安装包。0.1.1 及更早版本需手动安装。
 
-1. 在发布页下载 `Kito-v0.1.6_arm64.dmg` 和 `Kito-v0.1.6_arm64.dmg.sha256`，放在同一目录。GitHub 自动提供的 Source code 压缩包只有这份说明。
-2. 在下载目录打开终端，运行 `shasum -a 256 -c Kito-v0.1.6_arm64.dmg.sha256`。确认显示 `Kito-v0.1.6_arm64.dmg: OK`。若校验失败，请勿安装。
-3. 升级前先保存文稿并退出 Kito，备份旧版应用。打开磁盘映像，把 Kito 拖入「应用程序」，升级时确认替换。推出磁盘映像，再从「应用程序」启动 Kito。
+1. 在发布页下载 `Kito-v0.1.7_arm64.dmg` 和 `Kito-v0.1.7_arm64.dmg.sha256`，放在同一目录。GitHub 自动提供的 Source code 压缩包只有这份说明。
+2. 在下载目录打开终端，运行 `shasum -a 256 -c Kito-v0.1.7_arm64.dmg.sha256`。确认显示 `Kito-v0.1.7_arm64.dmg: OK`。若校验失败，请勿安装。
+3. 升级前先保存文稿，在客户端停止 Kito MCP 服务并退出 Kito，备份旧版应用。打开磁盘映像，把 Kito 拖入「应用程序」，升级时确认替换。推出磁盘映像，再从「应用程序」启动 Kito。
 4. 启动后主面板默认收起。点击菜单栏的 **K** 呼出面板。默认不占用唤起快捷键，升级时保留手动保存的按键。
 
 ## Mac 快速上手
@@ -48,13 +55,13 @@
 - 剪贴板默认在本机明文保存新记录。在「设置 → 剪贴板」调整收集和保留范围。处理敏感内容前建议暂停收集。
 - 编辑器可恢复标签和未保存的草稿。只有主动保存时才会改写原文件。
 - Mac 截图和录屏按需申请屏幕录制权限。麦克风、摄像头、辅助功能和输入监听依使用的功能单独授权，可在「系统设置 → 隐私与安全性」撤销。Windows 使用系统选择器确认共享来源。
-- 使用在线翻译前需要确认。所选服务会收到原文和语种，Google 网页翻译会把原文放进请求网址。并行对照会发送给全部所选服务，失败接力按顺序尝试。Markdown 预览默认加载文中引用的公网图片，可在编辑器设置里关闭。
+- 选择在线翻译引擎后，提交文字时会直接发送，无需逐次确认。所选服务会收到原文和语种，Google 网页翻译会把原文放进请求网址。并行对照会发送给全部所选服务，失败接力按顺序尝试。Markdown 预览默认加载文中引用的公网图片，可在编辑器设置里关闭。
 - Kito 与 Kito Dev、OnceDone 的数据和权限分别管理。导入的脚本默认暂停，运行前请核对内容、工作目录和参数。只运行来源可信的脚本。
 
 ## Mac 更新与移除
 
 点菜单栏「版本与更新」可复用 15 分钟内的检查结果。「重新检查」会访问 [GitHub Pages 清单](https://bytebiu.github.io/kito-releases/latest.json)。清单不可用且缓存失效时，Kito 才尝试 GitHub API。仅在主动检查或下载时访问相关服务，不发送文稿、设置或账号信息。可随时取消检查和下载。
 
-发现新版后，可选「仅下载」或「下载并重启更新」。从 0.1.6 下载后续版本时可查看已下载大小和百分比，下载完成后单独显示校验状态。更新会检查安装包摘要、应用身份、签名和系统要求，正常退出后替换并重启。旧版保存在应用旁的隐藏目录 `.Kito-update-<编号>/Previous.backup`。回退前请暂停同步并备份设置。0.1.4 无法读取新版明文快照或本机翻译预设。保存文稿并退出 Kito，另存新版应用，再将旧版备份恢复到原处并命名为 `Kito.app`。
+发现新版后，可选「仅下载」或「下载并重启更新」。从 0.1.6 下载后续版本时可查看已下载大小和百分比，下载完成后单独显示校验状态。更新会检查安装包摘要、应用身份、签名和系统要求，正常退出后替换并重启。旧版保存在应用旁的隐藏目录 `.Kito-update-<编号>/Previous.backup`。回退前请在客户端停止 Kito MCP 服务，暂停同步并备份设置。0.1.4 无法读取新版明文快照或本机翻译预设。保存文稿并退出 Kito，另存新版应用，再将旧版备份恢复到原处并命名为 `Kito.app`。
 
-移除前请先保存文稿并退出 Kito，再将应用移到废纸篓。移除应用不会清空本机历史。
+移除前请先在客户端停止 Kito MCP 服务，保存文稿并退出 Kito，再将应用移到废纸篓。移除应用不会清空本机历史。
